@@ -1,11 +1,14 @@
 require './lib/generator'
 
 RSpec.describe 'Generator' do
-  let(:generator) { Generator.new }
+  let(:downloader) { instance_double('Downloader') }
+  let(:captioner) { instance_double('Captioner') }
+  let(:generator) { Generator.new(downloader, captioner) }
   describe 'generate' do
-    it 'returns a working url for the generated image' do
-      result = generator.generate('test text', 'https://images.unsplash.com/photo-1647549831144-09d4c521c1f1')
-      expect(result).to eq('http://localhost:4567/photo-1647549831144-09d4c521c1f1-modified.jpg')
+    it 'returns a working url' do
+      allow(downloader).to receive(:download).with('url').and_return('img')
+      allow(captioner).to receive(:caption).with('img', 'text').and_return('img-modified.jpg')
+      expect(generator.generate('text', 'url')).to eq('http://localhost:4567/img-modified.jpg')
     end
   end
 end
