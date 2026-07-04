@@ -14,7 +14,7 @@ RSpec.describe 'Meme API' do
 
   it "redirects to created image" do
     body = fixture_reader.read('valid_meme.json')
-    post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+    post_memes(body)
 
     expect(last_response.status).to eq(303)
   end
@@ -23,36 +23,41 @@ RSpec.describe 'Meme API' do
     body = fixture_reader.read('missing_meme_key.json')
 
     puts body.class
-    post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+    post_memes(body)
     expect(last_response.status).to eq(400)
   end
 
   it "returns 400 for missing image url" do
     body = fixture_reader.read('missing_image_url.json')
-    post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+    post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
   it "returns 400 for missing text" do
     body = fixture_reader.read('missing_text.json')
-    post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+    post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
   it "returns 400 for invalid json" do
     body = fixture_reader.read('invalid_json.json')
-    post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+    post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
   it "returns 400 for empty string" do
     body = "{}"
-    post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+    post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
+end
+
+private
+def post_memes(body)
+ post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
 end
