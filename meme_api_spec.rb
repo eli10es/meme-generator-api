@@ -1,0 +1,63 @@
+ENV['APP_ENV'] = 'test'
+
+require './meme_api'
+require 'rspec'
+require 'rack/test'
+require './lib/helpers/fixture_reader'
+
+RSpec.describe 'Meme API' do
+  include Rack::Test::Methods
+  def app
+    Sinatra::Application
+  end
+  let(:fixture_reader) { FixtureReader.new }
+
+  it "redirects to created image" do
+    body = fixture_reader.read('valid_meme.json')
+    post_memes(body)
+
+    expect(last_response.status).to eq(303)
+  end
+
+  it "returns 400 for missing meme key" do
+    body = fixture_reader.read('missing_meme_key.json')
+
+    puts body.class
+    post_memes(body)
+    expect(last_response.status).to eq(400)
+  end
+
+  it "returns 400 for missing image url" do
+    body = fixture_reader.read('missing_image_url.json')
+    post_memes(body)
+
+    expect(last_response.status).to eq(400)
+  end
+
+  it "returns 400 for missing text" do
+    body = fixture_reader.read('missing_text.json')
+    post_memes(body)
+
+    expect(last_response.status).to eq(400)
+  end
+
+  it "returns 400 for invalid json" do
+    body = fixture_reader.read('invalid_json.json')
+    post_memes(body)
+
+    expect(last_response.status).to eq(400)
+  end
+
+  it "returns 400 for empty string" do
+    body = "{}"
+    post_memes(body)
+
+    expect(last_response.status).to eq(400)
+  end
+
+end
+
+private
+def post_memes(body)
+ post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+end
