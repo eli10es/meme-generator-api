@@ -1,8 +1,8 @@
 require 'sinatra'
-require './lib/generator'
+require './lib/memes/generator'
 require './lib/request_parser'
-require './lib/downloader'
-require './lib/captioner'
+require './lib/memes/downloader'
+require './lib/memes/captioner'
 
 set :public_folder, __dir__ + '/public'
 
