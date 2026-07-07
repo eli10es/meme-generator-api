@@ -55,9 +55,17 @@ RSpec.describe 'Meme API' do
     expect(last_response.status).to eq(400)
   end
 
+  it "returns 400 for invalid json" do
+    body = fixture_reader.read('invalid_json.json')
+    post_signup(body)
+    expect(last_response.status).to eq(400)
 end
 
 private
 def post_memes(body)
  post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
+end
+def post_signup(body)
+  post "/signup",body,{'CONTENT_TYPE'=>'application/json'}
+end
 end

@@ -8,7 +8,7 @@ RSpec.describe 'RequestParser' do
     let(:fixture_reader) { FixtureReader.new }
 
     it 'returns nil for invalid data' do
-      result = request_parser.parse_json(fixture_reader.read('invalid_json.json'))
+      result = request_parser.parse_json(fixture_reader.read('parser_fixture','invalid_json.json'))
       expect(result).to eq({ 'errors' => [{ 'message' => 'Invalid JSON' }]})
     end
 

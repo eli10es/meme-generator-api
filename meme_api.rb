@@ -1,13 +1,13 @@
 require 'sinatra'
 require './lib/memes/generator'
-require './lib/request_parser'
+require './lib/memes/meme_request_parser'
 require './lib/memes/downloader'
 require './lib/memes/captioner'
 
 set :public_folder, __dir__ + '/public'
 
 post '/memes' do
-  parsed_data = RequestParser.new.parse(request.body.read)
+  parsed_data = MemeRequestParser.new.parse(request.body.read)
 
   if parsed_data.key?('errors')
     content_type :json
