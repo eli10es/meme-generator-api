@@ -7,11 +7,11 @@ class RequestParser
     begin
       request_data = JSON.parse(request_data)
     rescue JSON::ParserError
-      return { 'statusCode' => 400, 'message' => 'Invalid JSON' }
+      return { 'errors' => [{ 'message' => 'Invalid JSON' }]}
     end
-    return { 'statusCode' => 400, 'message' => 'Missing meme key' } unless request_data.key?('meme')
-    return { 'statusCode' => 400, 'message' => 'Missing text key' } unless request_data['meme'].key?('text')
-    return { 'statusCode' => 400, 'message' => 'Missing image_url key' } unless request_data['meme'].key?('image_url')
+    return { 'errors' => [{ 'message' => 'Missing meme key' }]} unless request_data.key?('meme')
+    return { 'errors' => [{ 'message' => 'Missing text key' }]} unless request_data['meme'].key?('text')
+    return { 'errors' => [{ 'message' => 'Missing image_url key' }]} unless request_data['meme'].key?('image_url')
 
     request_data['meme']
   end
