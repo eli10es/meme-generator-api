@@ -11,6 +11,6 @@ class SignupRequestParser < RequestParser
     return { 'errors' => [{ 'message' => 'Missing username key' }]} unless request_data['user'].key?('username')
     return { 'errors' => [{ 'message' => 'Missing password key' }]} unless request_data['user'].key?('password')
 
-    request_data['meme']
+    request_data['user']
   end
 end
