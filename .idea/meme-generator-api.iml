@@ -13,6 +13,7 @@
     <orderEntry type="sourceFolder" forTests="false" />
     <orderEntry type="library" scope="PROVIDED" name="ast (v2.4.3, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="base64 (v0.3.0, Remote: ruby-4.0.5-p0) [gem]" level="application" />
+    <orderEntry type="library" scope="PROVIDED" name="bcrypt (v3.1.22, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="bundler (v4.0.10, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="certified (v1.0.0, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="date (v3.5.1, Remote: ruby-4.0.5-p0) [gem]" level="application" />
@@ -48,6 +49,7 @@
     <orderEntry type="library" scope="PROVIDED" name="rubocop-ast (v1.49.1, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="ruby-progressbar (v1.13.0, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="sinatra (v4.2.1, Remote: ruby-4.0.5-p0) [gem]" level="application" />
+    <orderEntry type="library" scope="PROVIDED" name="sqlite3 (v2.9.5, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="stringio (v3.2.0, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="tilt (v2.7.0, Remote: ruby-4.0.5-p0) [gem]" level="application" />
     <orderEntry type="library" scope="PROVIDED" name="time (v0.4.2, Remote: ruby-4.0.5-p0) [gem]" level="application" />

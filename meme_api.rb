@@ -26,6 +26,5 @@ post '/signup' do
     halt 400, parsed_data.to_json
   end
 
-
   status 201
 end

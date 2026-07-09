@@ -12,77 +12,79 @@ RSpec.describe 'Meme API' do
   end
   let(:fixture_reader) { FixtureReader.new }
 
-  it "redirects to created image" do
-    body = fixture_reader.read('parser_fixture','valid_meme.json')
+  it 'redirects to created image' do
+    body = fixture_reader.read('parser_fixture', 'valid_meme.json')
     post_memes(body)
 
     expect(last_response.status).to eq(303)
   end
 
-  it "returns 400 for missing meme key" do
-    body = fixture_reader.read('parser_fixture','missing_meme_key.json')
+  it 'returns 400 for missing meme key' do
+    body = fixture_reader.read('parser_fixture', 'missing_meme_key.json')
 
     puts body.class
     post_memes(body)
     expect(last_response.status).to eq(400)
   end
 
-  it "returns 400 for missing image url" do
-    body = fixture_reader.read('parser_fixture','missing_image_url.json')
+  it 'returns 400 for missing image url' do
+    body = fixture_reader.read('parser_fixture', 'missing_image_url.json')
     post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
-  it "returns 400 for missing text" do
-    body = fixture_reader.read('parser_fixture','missing_text.json')
+  it 'returns 400 for missing text' do
+    body = fixture_reader.read('parser_fixture', 'missing_text.json')
     post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
-  it "returns 400 for invalid json" do
-    body = fixture_reader.read('parser_fixture','invalid_json.json')
+  it 'returns 400 for invalid json' do
+    body = fixture_reader.read('parser_fixture', 'invalid_json.json')
     post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
-  it "returns 400 for empty string" do
-    body = "{}"
+  it 'returns 400 for empty string' do
+    body = '{}'
     post_memes(body)
 
     expect(last_response.status).to eq(400)
   end
 
-  it "returns 400 for invalid json" do
-    body = fixture_reader.read('parser_fixture','invalid_json.json')
+  it 'returns 400 for invalid json' do
+    body = fixture_reader.read('parser_fixture', 'invalid_json.json')
     post_signup(body)
     expect(last_response.status).to eq(400)
   end
   it 'returns 400 for missing username' do
-    body = fixture_reader.read('signup_fixture','missing_username.json')
+    body = fixture_reader.read('signup_fixture', 'missing_username.json')
     post_signup(body)
     expect(last_response.status).to eq(400)
   end
 
   it 'returns 400 for missing password' do
-    body = fixture_reader.read('signup_fixture','missing_password.json')
+    body = fixture_reader.read('signup_fixture', 'missing_password.json')
     post_signup(body)
     expect(last_response.status).to eq(400)
   end
 
   it 'returns 201 for valid signup' do
-    body = fixture_reader.read('signup_fixture','valid_user.json')
+    body = fixture_reader.read('signup_fixture', 'valid_user.json')
     post_signup(body)
     expect(last_response.status).to eq(201)
   end
 
-private
-def post_memes(body)
- post "/memes",body,{'CONTENT_TYPE'=>'application/json'}
-end
-def post_signup(body)
-  post "/signup",body,{'CONTENT_TYPE'=>'application/json'}
-end
+  private
+
+  def post_memes(body)
+    post '/memes', body, { 'CONTENT_TYPE' => 'application/json' }
+  end
+
+  def post_signup(body)
+    post '/signup', body, { 'CONTENT_TYPE' => 'application/json' }
+  end
 end
