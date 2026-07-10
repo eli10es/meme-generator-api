@@ -27,13 +27,28 @@ post '/signup' do
     halt 400, parsed_data.to_json
   end
 
-  user = UserManager.new.create(parsed_data["username"],parsed_data["password"])
+  user = UserManager.new.create(parsed_data['username'], parsed_data['password'])
 
   if user.key?('errors')
     content_type :json
-    halt 409, parsed_data.to_json
+    halt 409, user.to_json
   end
 
-  user.to_json
+  content_type :json
   status 201
+  user.to_json
+end
+
+post '/login_fixture' do
+  parsed_data = SignupRequestParser.new.parse(request.body.read)
+  if parsed_data.key?('errors')
+    content_type :json
+    halt 400, parsed_data.to_json
+  end
+
+  user = UserManager.new.update(parsed_data['username'], parsed_data['password'])
+  if user.key?('errors')
+    content_type :json
+    halt 404, user.to_json
+  end
 end

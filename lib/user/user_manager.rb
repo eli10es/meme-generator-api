@@ -12,22 +12,29 @@ class UserManager
   def create(username, password)
     token = SecureRandom.hex(32)
     password_hash = BCrypt::Password.create(password).to_s
-    user = User.new(username, token)
+    User.new(username, token)
 
-    if !find(username).nil?
-      return { 'errors' => [{ 'message' => 'username already exists' }] }
-    else
-      insert(username, password_hash, token)
-    end
-    { 'user' => { 'token' => "#{token}" }}
+    return { 'errors' => [{ 'message' => 'username already exists' }] } unless find(username).nil?
+
+    insert(username, password_hash, token)
+
+    { 'user' => { 'token' => "#{token}" } }
   end
 
-  def update(username)
-    return { 'errors' => [{ 'message' => 'user not found' }] } unless find(username).nil?
+  def update(username, password)
+    user = find(username)
 
+    if user.nil? == true
+      return { 'errors' => [{ 'message' => 'user not found' }] }
+    end
+
+    if BCrypt::Password.new(user["hashed_password"]) != password
+      return { 'errors' => [{ 'message' => 'wrong password or username' }] }
+    end
+
+    token = SecureRandom.hex(32)
     @db.execute("UPDATE users SET token = '#{token}' WHERE username = '#{username}';")
-
-    token
+    { 'user' => { 'token' => "#{token}" } }
   end
 
   private
