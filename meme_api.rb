@@ -4,6 +4,7 @@ require './lib/memes/meme_request_parser'
 require './lib/memes/downloader'
 require './lib/memes/captioner'
 require './lib/signup/signup_request_parser'
+require './lib/user/user_manager'
 
 set :public_folder, __dir__ + '/public'
 
@@ -26,5 +27,13 @@ post '/signup' do
     halt 400, parsed_data.to_json
   end
 
+  user = UserManager.new.create(parsed_data["username"],parsed_data["password"])
+
+  if user.key?('errors')
+    content_type :json
+    halt 409, parsed_data.to_json
+  end
+
+  user.to_json
   status 201
 end

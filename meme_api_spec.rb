@@ -78,6 +78,11 @@ RSpec.describe 'Meme API' do
     expect(last_response.status).to eq(201)
   end
 
+  it 'returns 409 if user already exists' do
+     body = fixture_reader.read('signup_fixture', 'valid_user.json')
+     post_signup(body)
+     expect(last_response.status).to eq(409)
+  end
   private
 
   def post_memes(body)
