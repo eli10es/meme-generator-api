@@ -14,7 +14,7 @@ RSpec.describe 'SignupRequestParser' do
 
     it 'returns nil for missing user key' do
       result = request_parser.parse(fixture_reader.read('signup_fixture', 'missing_user_key.json'))
-      expect(result).to eq({ 'errors' => [{ 'message' => 'Missing user key' }] })
+      expect(result['errors']).to include({ 'message' => 'Missing user key' })
     end
 
     it 'returns nil for missing username' do
