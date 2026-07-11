@@ -4,6 +4,7 @@ require './meme_api'
 require 'rspec'
 require 'rack/test'
 require './lib/helpers/fixture_reader'
+require './lib/user/user_manager'
 
 RSpec.describe 'Meme API' do
   include Rack::Test::Methods
@@ -11,6 +12,7 @@ RSpec.describe 'Meme API' do
     Sinatra::Application
   end
   let(:fixture_reader) { FixtureReader.new }
+  let(:user_manager) { UserManager.new }
 
   context '/memes' do
     it 'redirects to created image' do
@@ -55,6 +57,20 @@ RSpec.describe 'Meme API' do
 
       expect(last_response.status).to eq(400)
     end
+
+    it 'extracts bearer token from request' do
+
+      body = fixture_reader.read('parser_fixture', 'valid_meme.json')
+      post_memes(body)
+
+    end
+
+    it 'returns 401 if user is not logged in' do
+      body = fixture_reader.read('parser_fixture', 'valid_meme.json')
+      post_memes(body)
+      expect(last_response.status).to eq(401)
+    end
+
   end
 
   context '/signup' do
@@ -82,14 +98,16 @@ RSpec.describe 'Meme API' do
     end
 
     it 'returns 409 if user already exists' do
+      user_manager.create("mr_bean","test123")
       body = fixture_reader.read('signup_fixture', 'valid_user.json')
       post_signup(body)
       expect(last_response.status).to eq(409)
     end
   end
 
-  context '/login_fixture' do
-    it 'returns 200 for user logged in' do
+  context '/login' do
+    it 'returns 200 for user successfully logged in' do
+      user_manager.create("mr_bean","test123")
       body = fixture_reader.read('login_fixture', 'valid_user.json')
       post_login(body)
       expect(last_response.status).to eq(200)
@@ -98,7 +116,7 @@ RSpec.describe 'Meme API' do
     it 'returns 401 for wrong password' do
       body = fixture_reader.read('login_fixture', 'invalid_password.json')
       post_login(body)
-      expect(last_response.status).to eq(404)
+      expect(last_response.status).to eq(401)
     end
   end
 
@@ -113,6 +131,6 @@ RSpec.describe 'Meme API' do
   end
 
   def post_login(body)
-    post '/login_fixture', body, { 'CONTENT_TYPE' => 'application/json' }
+    post '/login', body, { 'CONTENT_TYPE' => 'application/json' }
   end
 end

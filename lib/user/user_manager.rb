@@ -42,8 +42,6 @@ class UserManager
     BCrypt::Password.create(password).to_s
   end
 
-  private
-
   def find(username)
     @db.execute('select * from users where username=?', username).first
   end

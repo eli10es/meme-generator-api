@@ -15,6 +15,7 @@ RSpec.describe 'UserManager' do
     end
 
     it 'returns error when user already exists' do
+      user_manager.create(username, password)
       user = user_manager.create(username, password)
       expect(user).to eq({ 'errors' => [{ 'message' => 'username already exists' }] })
     end
@@ -43,14 +44,15 @@ RSpec.describe 'UserManager' do
 
     it 'updates an existing user' do
 
-      allow(user_manager).to receive(:update).with(username,password).and_return('test_token')
+      user_manager.create(username, password)
+
+      allow(SecureRandom).to receive(:hex).and_return('test_token')
       result = user_manager.update(username,password)
-      expect(result).to eq('test_token')
+      expect(result["user"]["token"]).to eq('test_token')
     end
 
     it 'returns errors array when user is not found' do
-      user = User.new('user', 'token')
-      allow(user_manager).to receive(:update).with(username,password).and_return({ 'errors' => [{ 'message' => 'user not found' }] })
+      allow(user_manager).to receive(:find).with(username).and_return(nil)
       result = user_manager.update(username,password)
       expect(result).to eq({ 'errors' => [{ 'message' => 'user not found' }] })
     end

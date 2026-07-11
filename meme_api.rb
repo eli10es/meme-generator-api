@@ -39,7 +39,7 @@ post '/signup' do
   user.to_json
 end
 
-post '/login_fixture' do
+post '/login' do
   parsed_data = SignupRequestParser.new.parse(request.body.read)
   if parsed_data.key?('errors')
     content_type :json
@@ -49,6 +49,10 @@ post '/login_fixture' do
   user = UserManager.new.update(parsed_data['username'], parsed_data['password'])
   if user.key?('errors')
     content_type :json
-    halt 404, user.to_json
+    halt 401, user.to_json
   end
+
+  content_type :json
+  status 200
+  user.to_json
 end
