@@ -3,6 +3,7 @@
 require 'sqlite3'
 require 'bcrypt'
 require './lib/user/user'
+require 'securerandom'
 class UserManager
   def initialize
     @db = SQLite3::Database.new 'users.db'
@@ -11,7 +12,7 @@ class UserManager
 
   def create(username, password)
     token = SecureRandom.hex(32)
-    password_hash = BCrypt::Password.create(password).to_s
+    password_hash = hash_bcrypt(password)
     User.new(username, token)
 
     return { 'errors' => [{ 'message' => 'username already exists' }] } unless find(username).nil?
@@ -35,6 +36,10 @@ class UserManager
     token = SecureRandom.hex(32)
     @db.execute("UPDATE users SET token = '#{token}' WHERE username = '#{username}';")
     { 'user' => { 'token' => "#{token}" } }
+  end
+
+  def hash_bcrypt(password)
+    BCrypt::Password.create(password).to_s
   end
 
   private
