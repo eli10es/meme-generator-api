@@ -20,9 +20,9 @@ class SignupRequestParser < RequestParser
       end
     }
 
-
     # return { 'errors' => [{ 'message' => 'Password is blank' }] } unless request_data['user'].key?('password')
     return result unless errors.empty?
+
     request_data['user']
   end
 end

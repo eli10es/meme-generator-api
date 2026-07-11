@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 require 'sinatra'
 require './lib/memes/generator'
 require './lib/memes/meme_request_parser'
@@ -7,7 +9,7 @@ require './lib/signup/signup_request_parser'
 require './lib/user/user_manager'
 require 'pry-byebug'
 
-set :public_folder, __dir__ + '/public'
+set :public_folder, "#{__dir__}/public"
 
 post '/memes' do
   protected!
@@ -49,7 +51,7 @@ post '/login' do
     halt 400, parsed_data.to_json
   end
 
-  user = UserManager.new.update(parsed_data['username'], parsed_data['password'])
+  user = UserManager.new.authenticate(parsed_data['username'], parsed_data['password'])
   if user.key?('errors')
     content_type :json
     halt 401, user.to_json
@@ -64,14 +66,14 @@ helpers do
   def protected!
     auth_header = request.env['Authorization']
 
-    if auth_header && auth_header.start_with?('Bearer ')
+    if auth_header&.start_with?('Bearer ')
       token = auth_header.split(' ').last
       user = UserManager.new.find_by_token(token)
       puts token
-      halt 401, { "errors": [{"message": "User is not logged in"}] }.to_json unless user
+      halt 401, { "errors": [{ "message": 'User is not logged in' }] }.to_json unless user
 
     else
-      halt 401, { "errors": [{"message": "User is not logged in"}] }.to_json
+      halt 401, { "errors": [{ "message": 'User is not logged in' }] }.to_json
     end
   end
 end

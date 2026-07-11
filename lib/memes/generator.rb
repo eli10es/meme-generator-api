@@ -1,3 +1,5 @@
+# frozen_string_literal: true
+
 class Generator
   def initialize(downloader, captioner)
     @downloader = downloader

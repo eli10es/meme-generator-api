@@ -21,36 +21,45 @@ class UserManager
 
     insert(user)
 
-    { 'user' => { 'token' => "#{user.token}" } }
+    { 'user' => { 'token' => user.token.to_s } }
   end
 
-  def update(username, password)
+  def authenticate(username, password)
     user = find_by_username(username)
 
-    return { 'errors' => [{ 'message' => 'user not found' }] } if user.nil? == true
+    return { 'errors' => [{ 'message' => 'user not found' }] } if user.nil?
 
-    if BCrypt::Password.new(user['hashed_password']) != password
+    unless match_password?(user.password, password)
       return { 'errors' => [{ 'message' => 'wrong password or username' }] }
     end
 
     token = SecureRandom.hex(32)
     @db.execute("UPDATE users SET token = '#{token}' WHERE username = '#{username}';")
-    { 'user' => { 'token' => "#{token}" } }
+    { 'user' => { 'token' => token.to_s } }
   end
 
   def hash_bcrypt(password)
     BCrypt::Password.create(password).to_s
   end
 
+  def match_password?(hash__password, password)
+    BCrypt::Password.new(hash__password) == password
+  end
+
   def find_by_username(username)
-    @db.execute('select * from users where username=?', username).first
+    @db.execute('select * from users where username=?', username).first.then do |entry|
+      User.new(username: entry['username'], password: entry['hashed_password'], token: entry['token']) if entry
+    end
   end
 
   def find_by_token(token)
-    @db.execute('select * from users where token=?', token).first
+    @db.execute('select * from users where token=?', token).first.then do |entry|
+      User.new(username: entry['username'], password: entry['hashed_password'], token: entry['token']) if entry
+    end
   end
 
   def insert(user)
-    @db.execute('INSERT INTO users (username, hashed_password,token) VALUES (?, ?, ?)', [user.username, user.password, user.token])
+    @db.execute('INSERT INTO users (username, hashed_password,token) VALUES (?, ?, ?)',
+                [user.username, user.password, user.token])
   end
 end

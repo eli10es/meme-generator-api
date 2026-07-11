@@ -36,21 +36,21 @@ RSpec.describe 'UserManager' do
     end
   end
 
-  describe 'update' do
+  describe 'authenticate' do
     let(:username) { 'username' }
     let(:password) { 'password' }
 
-    it 'updates an existing user' do
+    it 'authenticate an existing user' do
       user_manager.create(username, password)
 
       allow(SecureRandom).to receive(:hex).and_return('test_token')
-      result = user_manager.update(username, password)
+      result = user_manager.authenticate(username, password)
       expect(result['user']['token']).to eq('test_token')
     end
 
     it 'returns errors array when user is not found' do
       allow(user_manager).to receive(:find_by_username).with(username).and_return(nil)
-      result = user_manager.update(username, password)
+      result = user_manager.authenticate(username, password)
       expect(result).to eq({ 'errors' => [{ 'message' => 'user not found' }] })
     end
   end
