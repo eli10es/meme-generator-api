@@ -67,11 +67,11 @@ helpers do
     if auth_header && auth_header.start_with?('Bearer ')
       token = auth_header.split(' ').last
       user = UserManager.new.find_by_token(token)
-
-      halt 401, { error: 'Unauthorized. Bearer token missing or invalid.' }.to_json unless user
+      puts token
+      halt 401, { "errors": [{"message": "User is not logged in"}] }.to_json unless user
 
     else
-      halt 401, { error: 'Unauthorized. Bearer token missing or invalid.' }.to_json
+      halt 401, { "errors": [{"message": "User is not logged in"}] }.to_json
     end
   end
 end
