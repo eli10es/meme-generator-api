@@ -13,9 +13,10 @@ class UserManager
   def create(username, password)
     token = SecureRandom.hex(32)
     password_hash = hash_bcrypt(password)
-    User.new(username, token)
 
-    return { 'errors' => [{ 'message' => 'username already exists' }] } unless find(username).nil?
+    user = User.new(username,password_hash, token)
+
+    return { 'errors' => [{ 'message' => 'username already exists' }] } unless find_by_username(user.username).nil?
 
     insert(username, password_hash, token)
 
@@ -23,7 +24,7 @@ class UserManager
   end
 
   def update(username, password)
-    user = find(username)
+    user = find_by_username(username)
 
     return { 'errors' => [{ 'message' => 'user not found' }] } if user.nil? == true
 
@@ -40,7 +41,7 @@ class UserManager
     BCrypt::Password.create(password).to_s
   end
 
-  def find(username)
+  def find_by_username(username)
     @db.execute('select * from users where username=?', username).first
   end
 

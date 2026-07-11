@@ -49,7 +49,7 @@ RSpec.describe 'UserManager' do
     end
 
     it 'returns errors array when user is not found' do
-      allow(user_manager).to receive(:find).with(username).and_return(nil)
+      allow(user_manager).to receive(:find_by_username).with(username).and_return(nil)
       result = user_manager.update(username, password)
       expect(result).to eq({ 'errors' => [{ 'message' => 'user not found' }] })
     end
