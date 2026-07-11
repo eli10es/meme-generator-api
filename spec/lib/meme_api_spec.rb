@@ -31,7 +31,6 @@ RSpec.describe 'Meme API' do
       it 'returns 400 for missing meme key' do
         body = fixture_reader.read('parser_fixture', 'missing_meme_key.json')
 
-        puts body.class
         post_memes(body)
         expect(last_response.status).to eq(400)
       end

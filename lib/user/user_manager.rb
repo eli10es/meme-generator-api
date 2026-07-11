@@ -18,7 +18,7 @@ class UserManager
 
     return { 'errors' => [{ 'message' => 'username already exists' }] } unless find_by_username(user.username).nil?
 
-    insert(username, password_hash, token)
+    insert(user)
 
     { 'user' => { 'token' => "#{token}" } }
   end
@@ -49,7 +49,7 @@ class UserManager
     @db.execute('select * from users where token=?', token).first
   end
 
-  def insert(username, password, token)
-    @db.execute('INSERT INTO users (username, hashed_password,token) VALUES (?, ?, ?)', [username, password, token])
+  def insert(user)
+    @db.execute('INSERT INTO users (username, hashed_password,token) VALUES (?, ?, ?)', [user.username, user.password, user.token])
   end
 end
