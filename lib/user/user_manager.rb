@@ -25,11 +25,9 @@ class UserManager
   def update(username, password)
     user = find(username)
 
-    if user.nil? == true
-      return { 'errors' => [{ 'message' => 'user not found' }] }
-    end
+    return { 'errors' => [{ 'message' => 'user not found' }] } if user.nil? == true
 
-    if BCrypt::Password.new(user["hashed_password"]) != password
+    if BCrypt::Password.new(user['hashed_password']) != password
       return { 'errors' => [{ 'message' => 'wrong password or username' }] }
     end
 
@@ -44,6 +42,10 @@ class UserManager
 
   def find(username)
     @db.execute('select * from users where username=?', username).first
+  end
+
+  def find_by_token(token)
+    @db.execute('select * from users where token=?', token).first
   end
 
   def insert(username, password, token)

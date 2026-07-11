@@ -5,10 +5,13 @@ require './lib/memes/downloader'
 require './lib/memes/captioner'
 require './lib/signup/signup_request_parser'
 require './lib/user/user_manager'
+require 'pry-byebug'
 
 set :public_folder, __dir__ + '/public'
 
 post '/memes' do
+  protected!
+
   parsed_data = MemeRequestParser.new.parse(request.body.read)
 
   if parsed_data.key?('errors')
@@ -55,4 +58,20 @@ post '/login' do
   content_type :json
   status 200
   user.to_json
+end
+
+helpers do
+  def protected!
+    auth_header = request.env['Authorization']
+
+    if auth_header && auth_header.start_with?('Bearer ')
+      token = auth_header.split(' ').last
+      user = UserManager.new.find_by_token(token)
+
+      halt 401, { error: 'Unauthorized. Bearer token missing or invalid.' }.to_json unless user
+
+    else
+      halt 401, { error: 'Unauthorized. Bearer token missing or invalid.' }.to_json
+    end
+  end
 end

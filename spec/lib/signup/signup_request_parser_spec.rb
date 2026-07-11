@@ -9,7 +9,7 @@ RSpec.describe 'SignupRequestParser' do
 
     it 'returns the parsed meme data' do
       result = request_parser.parse(fixture_reader.read('signup_fixture', 'valid_user.json'))
-      expect(result).to eq({ 'username' => 'mr_bean' , 'password' => 'test123' })
+      expect(result).to eq({ 'username' => 'mr_bean', 'password' => 'test123' })
     end
 
     it 'returns nil for missing user key' do
