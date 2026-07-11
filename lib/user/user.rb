@@ -3,7 +3,7 @@
 class User
   attr_accessor :username, :password ,:token
 
-  def initialize(username, password,token)
+  def initialize(username:, password:, token:)
     @username = username
     @password = password
     @token = token

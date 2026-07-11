@@ -11,16 +11,17 @@ class UserManager
   end
 
   def create(username, password)
-    token = SecureRandom.hex(32)
-    password_hash = hash_bcrypt(password)
+    return { 'errors' => [{ 'message' => 'username already exists' }] } unless find_by_username(username).nil?
 
-    user = User.new(username,password_hash, token)
-
-    return { 'errors' => [{ 'message' => 'username already exists' }] } unless find_by_username(user.username).nil?
+    user = User.new(
+      username: username,
+      password: hash_bcrypt(password),
+      token: SecureRandom.hex(32)
+    )
 
     insert(user)
 
-    { 'user' => { 'token' => "#{token}" } }
+    { 'user' => { 'token' => "#{user.token}" } }
   end
 
   def update(username, password)
